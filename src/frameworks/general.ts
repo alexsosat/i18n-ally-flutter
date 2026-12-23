@@ -38,11 +38,20 @@ class GeneralFramework extends Framework {
     'javascriptreact',
     'typescriptreact',
     'html',
+    'dart',
   ]
 
   detectHardStrings(doc: TextDocument) {
     const lang = doc.languageId
     const text = doc.getText()
+
+    if (lang === 'dart') {
+      return extractionsParsers.dart.detect(
+        text,
+        DefaultExtractionRules,
+        DefaultDynamicExtractionsRules,
+      )
+    }
 
     if (lang === 'html') {
       return extractionsParsers.html.detect(

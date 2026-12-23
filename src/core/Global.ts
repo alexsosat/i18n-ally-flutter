@@ -8,7 +8,7 @@ import { EXT_NAMESPACE } from '../meta'
 import { ConfigLocalesGuide } from '../commands/configLocalePaths'
 import { AvailableParsers, DefaultEnabledParsers } from '../parsers'
 import { Framework } from '../frameworks/base'
-import { getEnabledFrameworks, getEnabledFrameworksByIds, getPackageDependencies } from '../frameworks'
+import { getEnabledFrameworks, getEnabledFrameworksByIds, getFramework, getPackageDependencies } from '../frameworks'
 import { checkNotification } from '../update-notification'
 import { Reviews } from './Review'
 import { CurrentFile } from './CurrentFile'
@@ -148,7 +148,7 @@ export class Global {
   }
 
   static isLanguageIdSupported(languageId: string) {
-    return this.enabledFrameworks
+    return languageId === 'dart' || this.enabledFrameworks
       .flatMap(f => f.languageIds as string[])
       .includes(languageId)
   }
@@ -459,6 +459,12 @@ export class Global {
   }
 
   static getExtractionFrameworksByLang(languageId: string) {
-    return this.enabledFrameworks.filter(i => i.supportAutoExtraction?.includes(languageId))
+    const frameworks = this.enabledFrameworks.filter(i => i.supportAutoExtraction?.includes(languageId))
+    if (languageId === 'dart') {
+      const generalFramework = getFramework('general')
+      if (generalFramework && !frameworks.includes(generalFramework))
+        frameworks.push(generalFramework)
+    }
+    return frameworks
   }
 }

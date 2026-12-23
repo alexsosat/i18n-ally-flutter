@@ -1,7 +1,7 @@
 {
   "publisher": "alexsosat",
   "name": "i18n-ally-flutter",
-  "version": "2.13.3",
+  "version": "2.14.0",
   "displayName": "i18n Ally (flutter)",
   "description": "🌍 All in one i18n extension for VS Code",
   "keywords": [
@@ -292,6 +292,12 @@
         "category": "%extname%",
         "title": "%command.new_key%",
         "icon": "$(plus)"
+      },
+      {
+        "command": "i18n-ally.search-keys",
+        "category": "%extname%",
+        "title": "%command.search_keys%",
+        "icon": "$(search)"
       },
       {
         "command": "i18n-ally.duplicate-key",
@@ -616,6 +622,11 @@
         },
         {
           "command": "i18n-ally.new-key",
+          "group": "navigation",
+          "when": "view =~ /i18n-ally-locales-tree/"
+        },
+        {
+          "command": "i18n-ally.search-keys",
           "group": "navigation",
           "when": "view =~ /i18n-ally-locales-tree/"
         }

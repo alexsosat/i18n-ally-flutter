@@ -25,10 +25,16 @@ export function stringConcatenationToTemplate(text: string) {
 
 export function parseHardString(text = '', languageId?: string, isDynamic = false) {
   const trimmed = text.trim().replace(/\s*\r?\n\s*/g, ' ')
-  let processed = trimmed
   const args: string[] = []
   if (!trimmed)
     return null
+
+  if (languageId === 'dart') {
+    const processed = replaceDartInterpolations(trimmed, args)
+    return { trimmed, text: processed, args }
+  }
+
+  let processed = trimmed
 
   if (isDynamic && ['vue', 'js'].includes(languageId || ''))
     processed = stringConcatenationToTemplate(processed).slice(1, -1)
@@ -43,4 +49,66 @@ export function parseHardString(text = '', languageId?: string, isDynamic = fals
     text: processed,
     args,
   }
+}
+
+function replaceDartInterpolations(text: string, args: string[]) {
+  let result = ''
+  let index = 0
+
+  while (index < text.length) {
+    if (text[index] !== '$') {
+      result += text[index++]
+      continue
+    }
+
+    if (text[index + 1] === '{') {
+      let cursor = index + 2
+      let depth = 1
+      let quote = ''
+      while (cursor < text.length && depth > 0) {
+        const char = text[cursor]
+        if (quote) {
+          if (char === '\\') cursor += 2
+          else {
+            if (char === quote) quote = ''
+            cursor++
+          }
+          continue
+        }
+        if (char === '\'' || char === '"') {
+          quote = char
+          cursor++
+        }
+        else if (char === '{') {
+          depth++
+          cursor++
+        }
+        else if (char === '}') {
+          depth--
+          cursor++
+        }
+        else {
+          cursor++
+        }
+      }
+      if (depth === 0) {
+        args.push(text.slice(index + 2, cursor - 1).trim())
+        result += `{${args.length - 1}}`
+        index = cursor
+        continue
+      }
+    }
+
+    const identifier = text.slice(index + 1).match(/^[A-Za-z_$][\w$]*/)?.[0]
+    if (identifier) {
+      args.push(identifier)
+      result += `{${args.length - 1}}`
+      index += identifier.length + 1
+    }
+    else {
+      result += text[index++]
+    }
+  }
+
+  return result
 }

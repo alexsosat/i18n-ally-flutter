@@ -20,6 +20,7 @@ export const enum Commands {
   translate_key = 'i18n-ally.translate-key',
   edit_key = 'i18n-ally.edit-key',
   open_key = 'i18n-ally.open-key',
+  search_keys = 'i18n-ally.search-keys',
   delete_key = 'i18n-ally.delete-key',
   rename_key = 'i18n-ally.rename-key',
   new_key = 'i18n-ally.new-key',

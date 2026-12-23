@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.14.0](https://github.com/alexsosat/i18n-ally-flutter/compare/v2.13.3...v2.14.0) (2026-12-23)
+
+### Features
+
+* add translation key search to the tree view, matching key paths and translation values
+
 ### [2.13.3](https://github.com/alexsosat/i18n-ally-flutter/compare/v2.13.2...v2.13.3) (2024-09-26)
 
 ### 2.13.2 (2024-09-26)
